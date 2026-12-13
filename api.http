@@ -2,7 +2,7 @@
 #
 # Prasyarat:
 #   php artisan migrate:fresh --seed
-#   php artisan serve
+#   composer dev
 #
 # Catatan: request STORE, UPDATE/PATCH, dan DESTROY mengubah isi database.
 # Jalankan ulang seeder jika ingin kembali ke kondisi awal.

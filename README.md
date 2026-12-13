@@ -8,6 +8,7 @@ REST API sederhana untuk mengelola master data kurir, dibuat dengan Laravel. Pro
 - [Kebutuhan](#kebutuhan)
 - [Instalasi](#instalasi)
 - [Seeder](#seeder)
+- [Menjalankan Aplikasi](#menjalankan-aplikasi)
 - [Menjalankan Test](#menjalankan-test)
 - [Struktur Data](#struktur-data)
 - [Endpoint](#endpoint)
@@ -36,17 +37,17 @@ REST API sederhana untuk mengelola master data kurir, dibuat dengan Laravel. Pro
 
 - PHP 8.3+
 - Composer
+- Node.js dan npm (karena `composer dev` juga menjalankan Vite)
 - Ekstensi `pdo_sqlite` (jika memakai SQLite) atau server MySQL
-
-Tidak perlu Node.js/npm karena project ini tidak memiliki UI.
 
 ## Instalasi
 
 ```bash
-git clone <url-repository-anda> courier-api
+git clone https://github.com/andri-creative/courier-api.git
 cd courier-api
 
 composer install
+npm install
 cp .env.example .env
 php artisan key:generate
 ```
@@ -99,14 +100,24 @@ php artisan db:seed --class=CourierSeeder
 ## Menjalankan Aplikasi
 
 ```bash
-php artisan serve
+composer dev
 ```
+
+Atau memanggil command Laravel-nya langsung:
+
+```bash
+php artisan dev
+```
+
+Kedua perintah menjalankan proses development Laravel: server, queue listener, log viewer, dan Vite.
 
 API tersedia di:
 
 ```text
 http://127.0.0.1:8000/api/couriers
 ```
+
+Root `http://127.0.0.1:8000/` mengembalikan informasi singkat API dalam format JSON.
 
 ## Menjalankan Test
 
@@ -419,7 +430,7 @@ Disarankan menjalankan seeder terlebih dahulu, karena beberapa request mengubah 
 
 ```bash
 php artisan migrate:fresh --seed
-php artisan serve
+composer dev
 ```
 
 Request yang tersedia mencakup index (pagination, search, filter, sort), show, store valid/invalid, update, patch, destroy, dan verifikasi 404 setelah data dihapus.
