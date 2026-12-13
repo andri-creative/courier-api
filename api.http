@@ -1,0 +1,113 @@
+# Courier API — koleksi request manual
+#
+# Prasyarat:
+#   php artisan migrate:fresh --seed
+#   php artisan serve
+#
+# Catatan: request STORE, UPDATE/PATCH, dan DESTROY mengubah isi database.
+# Jalankan ulang seeder jika ingin kembali ke kondisi awal.
+
+@baseUrl = http://127.0.0.1:8000/api
+@courierId = 1
+@unknownId = 9999
+
+### INDEX — default: pagination, urut nama A-Z
+GET {{baseUrl}}/couriers
+Accept: application/json
+
+### INDEX — halaman 2
+GET {{baseUrl}}/couriers?page=2
+Accept: application/json
+
+### INDEX — cari nama multi-kata (cocok dengan Budiono Hadi Agung)
+GET {{baseUrl}}/couriers?search=budi+agung
+Accept: application/json
+
+### INDEX — filter level 2 dan 3
+GET {{baseUrl}}/couriers?level=2,3
+Accept: application/json
+
+### INDEX — urut tanggal didaftarkan, terbaru dulu
+GET {{baseUrl}}/couriers?sort=created_at&direction=desc&per_page=5
+Accept: application/json
+
+### INDEX — urut tanggal didaftarkan, terlama dulu
+GET {{baseUrl}}/couriers?sort=created_at&direction=asc&per_page=5
+Accept: application/json
+
+### INDEX — kombinasi search + level + sort
+GET {{baseUrl}}/couriers?search=budi&level=2,3&sort=created_at&direction=desc
+Accept: application/json
+
+### INDEX — parameter tidak valid (harus 422)
+GET {{baseUrl}}/couriers?level=9&sort=password&per_page=500
+Accept: application/json
+
+### SHOW — detail kurir (harus 200)
+GET {{baseUrl}}/couriers/{{courierId}}
+Accept: application/json
+
+### SHOW — id tidak ada (harus 404)
+GET {{baseUrl}}/couriers/{{unknownId}}
+Accept: application/json
+
+### STORE — tambah kurir baru (harus 201)
+POST {{baseUrl}}/couriers
+Accept: application/json
+Content-Type: application/json
+
+{
+    "name": "Siti Rahma",
+    "phone": "081298765432",
+    "email": "siti@example.com",
+    "vehicle_type": "motorcycle",
+    "license_plate": "L 5678 CD",
+    "city": "Surabaya",
+    "level": 2
+}
+
+### STORE — data tidak valid (harus 422)
+POST {{baseUrl}}/couriers
+Accept: application/json
+Content-Type: application/json
+
+{
+    "phone": "abc",
+    "vehicle_type": "rocket",
+    "level": 6
+}
+
+### UPDATE — ubah level kurir (harus 200)
+PUT {{baseUrl}}/couriers/{{courierId}}
+Accept: application/json
+Content-Type: application/json
+
+{
+    "level": 4
+}
+
+### PATCH — ubah sebagian data (harus 200)
+PATCH {{baseUrl}}/couriers/{{courierId}}
+Accept: application/json
+Content-Type: application/json
+
+{
+    "city": "Bandung"
+}
+
+### UPDATE — level tidak valid (harus 422)
+PUT {{baseUrl}}/couriers/{{courierId}}
+Accept: application/json
+Content-Type: application/json
+
+{
+    "level": 0
+}
+
+### DESTROY — hapus kurir (harus 204 No Content)
+DELETE {{baseUrl}}/couriers/{{courierId}}
+Accept: application/json
+
+### SHOW setelah dihapus — harus 404
+GET {{baseUrl}}/couriers/{{courierId}}
+Accept: application/json

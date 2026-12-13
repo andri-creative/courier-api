@@ -1,0 +1,54 @@
+# Logs
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Environment files
+.env
+.env.*
+!.env.example
+
+# IDE & editor files
+/.codex
+/.cursor/
+/.idea
+/.nova
+/.vscode
+/.zed
+.phpactor.json
+
+# Local AI tooling
+/.agents
+/.claude
+/.mcp.json
+/opencode.json
+/boost.json
+/AGENTS.md
+/CLAUDE.md
+
+# Dependencies & build artifacts
+/node_modules
+/vendor
+/public/build
+/public/fonts-manifest.dev.json
+/public/hot
+/public/storage
+
+# Testing & helper caches
+/.phpunit.cache
+.phpunit.result.cache
+_ide_helper.php
+
+# Composer & Homestead
+/auth.json
+Homestead.json
+Homestead.yaml
+
+# Local database files
+*.sqlite*
+
+# Private keys & runtime files
+/storage/*.key
+/storage/pail
